@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user with roles SPPG or Korcam.",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["SPPG", "Korcam"] },
+        "kecamatan": { "type": "string" },
+        "sppg_name": { "type": "string", "description": "Only for SPPG role" }
+      },
+      "required": ["nama", "email", "role", "kecamatan"]
+    },
+    "PenerimaManfaat": {
+      "title": "Penerima Manfaat",
+      "description": "Beneficiary data for the SPPG program.",
+      "type": "object",
+      "properties": {
+        "kecamatan": { "type": "string" },
+        "sppg_name": { "type": "string" },
+        "jenis_penerima": { 
+          "type": "string",
+          "enum": ["Posyandu Balita", "Posyandu Busui", "Posyandu Bumil", "SD/MI 1-3", "SD/MI 4-6", "SMP/MTs", "SMA/SMK"]
+        },
+        "instansi": { "type": "string" },
+        "jumlah_penerima": { "type": "number" },
+        "created_by": { "type": "string", "description": "User UID" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kecamatan", "sppg_name", "jenis_penerima", "instansi", "jumlah_penerima", "created_by"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/penerima_manfaat/{recordId}": {
+      "schema": "PenerimaManfaat",
+      "description": "Records of beneficiaries"
+    }
+  }
+}

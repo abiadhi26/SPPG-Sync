@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Urbanist", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-navy: #071E49;
+  --color-brand-gold: #D1B06C;
+}
+
+body {
+  font-family: var(--font-sans);
+}

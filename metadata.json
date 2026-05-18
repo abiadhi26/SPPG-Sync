@@ -1,0 +1,6 @@
+{
+  "name": "SPPG Depok Connect",
+  "description": "Aplikasi sinkronisasi data penerima manfaat program SPPG khusus wilayah Kota Depok.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
